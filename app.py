@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, session, redirect
+from flask import Flask, render_template, request, session, redirect, flash, url_for
 import fiszki
 import random
 import os
@@ -73,41 +73,68 @@ def check():
     return render_template("check.html", message=message)
 
 @app.route("/polish",methods=["GET", "POST"])
-def polish():#do poprawienia - aby jak jest niepoprawna odpowiedz to losowana była kolejna fiszka
-    #i aby przy braku buffora nie robił się błąd
-    if not os.path.exists("wordsbufor.txt"):
-        fiszki.create_buffer()
+def polish():
+    if not os.path.exists("polishbufor.txt"):
+        fiszki.create_buffer("polishbufor.txt")
     response=""
-    message=""
     definicja = ""
-    polskie, francuskie = fiszki.wczytaj_buffor()
+    polskie, francuskie = fiszki.wczytaj_buffor("polishbufor.txt")
     if request.method == "GET":
         if len(francuskie) == 0:
-            message = "Fiszki skończone!"
-            os.remove("wordsbufor.txt")
+            flash("Super! Wszystkie fiszki zostały powtórzone!" , "success")
+            os.remove("polishbufor.txt")
         elif len(polskie) > 0:
             position = random.randint(0, len(polskie)-1)
             session["position"] = position
-            definicja = polskie[position]
-        else:
-            message = "Super! Wszystkie fiszki zostały powtórzone!"      
-    if request.method == "POST":
+            definicja = polskie[position]  
+    elif request.method == "POST":
         position = session.get("position")
-        definicja = polskie[position]
+        if position is None:
+            return redirect("/polish")
         response = request.form["response"]
         if response.lower() == francuskie[position].lower():
-            message = "Dobrze!"
+            flash("Dobrze!", "success")
             francuskie.pop(position)
             polskie.pop(position)
-            fiszki.remove_entry(position)
-            return redirect("/polish")
-        else:
-            message = "Poprawna odpowiedź to:"+str(francuskie[position])
+            fiszki.remove_entry(position,"polishbufor.txt")
+            return redirect(url_for("polish"))
+        else:   
+            flash("Poprawna odpowiedź to:"+str(francuskie[position]), "fail")
+            return redirect(url_for("polish"))
 
-    return render_template("polish.html",message=message, definicja=definicja, response=response)
+    return render_template("polish.html", definicja=definicja, response=response)
 
-@app.route("/french")
+@app.route("/french",methods=["GET", "POST"])
 def french():
-    return render_template("french.html")
+    if not os.path.exists("frenchbufor.txt"):
+        fiszki.create_buffer("frenchbufor.txt")
+    response=""
+    definicja = ""
+    polskie, francuskie = fiszki.wczytaj_buffor("frenchbufor.txt")
+    if request.method == "GET":
+        if len(francuskie) == 0:
+            flash("Super! Wszystkie fiszki zostały powtórzone!" , "success")
+            os.remove("frenchbufor.txt")
+        elif len(polskie) > 0:
+            position = random.randint(0, len(polskie)-1)
+            session["position"] = position
+            definicja = francuskie[position]  
+    elif request.method == "POST":
+        position = session.get("position")
+        if position is None:
+            return redirect(url_for("french"))
+        response = request.form["response"]
+        if response.lower() == polskie[position].lower():
+            flash("Dobrze!", "success")
+            francuskie.pop(position)
+            polskie.pop(position)
+            fiszki.remove_entry(position,"frenchbufor.txt")
+            return redirect(url_for("french"))
+        else:   
+            flash("Poprawna odpowiedź to:"+str(polskie[position]), "fail")
+            return redirect(url_for("french"))
+
+    return render_template("french.html", definicja=definicja, response=response)
+
 
 app.run(debug=True)

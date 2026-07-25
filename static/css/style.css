@@ -206,6 +206,16 @@ div.menu {
     border:2px green dotted;
 }
 
+.fail {
+    margin:auto;
+    text-align: center;
+    color: red;
+    font-weight: bold;
+    padding: 10px;
+    background-color: white;
+    border:2px red dotted;
+}
+
 #letters {
     /*background-image:url("../Images/github.png");*/
     text-align:center;

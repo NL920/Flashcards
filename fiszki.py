@@ -88,8 +88,8 @@ def wczytaj_slowa():
     polskie = [str(x.strip()) for x in polskie]
     return polskie, francuskie
 
-def create_buffer():
-    if not os.path.exists("wordsbufor.txt"):
+def create_buffer(name):
+    if not os.path.exists(name):
         polskie = []
         francuskie = []
         with open("words.txt", "r", encoding="utf-8") as words:
@@ -98,14 +98,14 @@ def create_buffer():
                 polskie.append(pol.strip())
                 francuskie.append(fran.strip())
 
-        with open("wordsbufor.txt", "w", encoding="utf-8") as bufor:
+        with open(name, "w", encoding="utf-8") as bufor:
             for i in range(len(polskie)):
                 bufor.write(polskie[i] + ";" + francuskie[i] + "\n")
 
-def wczytaj_buffor():
+def wczytaj_buffor(name):
     francuskie = []
     polskie = []
-    with open('wordsbufor.txt', 'r', encoding='utf-8') as words:#with open sam zamyka plik
+    with open(name, 'r', encoding='utf-8') as words:#with open sam zamyka plik
         for line in words:
             pol, fran = line.strip().split(";")
             polskie.append((pol))
@@ -115,11 +115,11 @@ def wczytaj_buffor():
     return polskie, francuskie
 
 
-def remove_entry(position):
-    with open("wordsbufor.txt", "r", encoding="utf-8") as file:
+def remove_entry(position, name):
+    with open(name, "r", encoding="utf-8") as file:
         lines = file.readlines()
 
     lines.pop(position)
 
-    with open("wordsbufor.txt", "w", encoding="utf-8") as file:
+    with open(name, "w", encoding="utf-8") as file:
         file.writelines(lines)

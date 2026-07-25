@@ -5,14 +5,13 @@
     
 </head>
 <script>
-    window.onload = function() {
-        window.scrollTo(0, document.body.scrollHeight * 0.3);
-    };
-</script>
-<script>
-    window.onload = function() {
-        document.getElementById("response").focus();
-    };
+window.addEventListener("load", function() {
+    window.scrollTo(0, document.body.scrollHeight * 0.3);
+});
+
+window.addEventListener("load", function() {
+    document.getElementById("response").focus();
+});
 </script>
 <body>
     <header class="main-header">
@@ -56,11 +55,16 @@
     </aside>
     <div class="block"></div>
 
-    {% if message %}
-        <div class="success">
-            {{ message }}
-        </div>
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
     {% endif %}
+{% endwith %}
+
 
     <footer class="main-footer">
         <h6> Copyright &copy; 2026 by NL </h6>

@@ -1,29 +1,72 @@
 <!DOCTYPE html>
 <head>
-    <title> Main page </title>
-</head>
+    <title> French to Polish </title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     
+</head>
+<script>
+window.addEventListener("load", function() {
+    window.scrollTo(0, document.body.scrollHeight * 0.3);
+});
+
+window.addEventListener("load", function() {
+    document.getElementById("response").focus();
+});
+</script>
 <body>
-    <header>
-        <div style="width: 50%; margin-left: auto; margin-right: auto;">
-        <h1> My french words </h1>
-        <img src="Images/flag.jpg" alt="There's no picture"></div>
+    <header class="main-header">
+        <h1> <a href="{{ url_for('index') }}">My website for flashcards </a></h1></div>
     </header>
-<nav>
-</nav>
-<main>
-    <div style="width: 50%; margin-left: auto; margin-right: auto;">
-    <h2>Here's the list </h2>
-    <ul>
-    <li> 1 <div></li>
-    <li> 2 <div></li>
-     <li> 3 <div></li>
-     <li> 4 <div></li></ul></li></div>
+    <header class="sec-header">
+        <h1>French to Polish flashcards</h1>
+    </header>
+    <div class="block"></div>
+    {% if definicja %}
+        <div class="success">
+            {{ definicja }}
+        </div>
+    {% endif %}
+        
+    <main class="main-flash">
+        <form class = "form" method="POST">
+            <label for="Plword">Polish word:</label><br>
+            <input type="text" id="response" name="response"><br>
+            <input type="submit" id="submit" name="submit">
+        </form>
+    </main>
+    
+    <div class="fixed">
+        <a href="https://github.com/NL920" target="_blank">
+            <img src="{{ url_for('static', filename='Images/github.png') }}" alt="GitHub">
+        </a>
+    </div>
+
+    <aside class="side-flash">
+        <h4>Helpful letters:
+            <ul>
+                <li>à</li>
+                <li>é</li>
+                <li>è</li>
+                <li>ê</li>
+                <li>ç</li>
+                
+            </ul>
+        </h4>
+    </aside>
+    <div class="block"></div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
 
 
-    <h4>Here you've got all the french words. </h4>
-</main>
-<footer>
-    <h6> Copyright 2026 by NL </h6>
-</footer>
+    <footer class="main-footer">
+        <h6> Copyright &copy; 2026 by NL </h6>
+    </footer>
 </body>
