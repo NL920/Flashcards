@@ -10,7 +10,9 @@ The application allows users to create and review flashcards containing Polish a
 * Polish → French
 * French → Polish
 
-![Flashcards App](static/Images/screen.jpg)
+## Screenshots
+
+![Flashcards App](screenshots/screen.JPG)
 
 ## Features
 
