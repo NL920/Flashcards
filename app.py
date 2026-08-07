@@ -2,10 +2,16 @@ from flask import Flask, render_template, request, session, redirect, flash, url
 import fiszki
 import random
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
-app.secret_key = "fufueyg3221921jdcz74dis8w3rgcjidhxhsi"
+app.secret_key = os.getenv("SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("SECRET_KEY nie została ustawiona.")
 
 @app.route("/")
 def index():
@@ -23,10 +29,10 @@ def add():
     if request.method == "POST":
         frword = request.form["addfrench"]
         plword = request.form["addpolish"]
-        fiszki.dodaj_haslo(plword, frword)
-        if frword =="" or plword =="":
+        if not frword.strip() or not plword.strip():
             message = "Puste hasło!"
         else:
+            fiszki.dodaj_haslo(plword, frword)
             message = "Dodano fiszkę!"
     return render_template("add.html", message=message)
 
@@ -44,11 +50,11 @@ def delete():
         if frword =="":
             message = "Puste usunięcie!"
         else:
-            if fiszki.check(frword)==True:
+            if fiszki.check(frword):
+                fiszki.usun_haslo(frword)
                 message = "Usunięto fiszkę!"
             else:
                 message = "Hasła nie ma w bazie!"
-        fiszki.usun_haslo(frword)
         polskie, francuskie = fiszki.wczytaj_slowa()
         francuskie.sort()
         elementy = francuskie
@@ -65,7 +71,7 @@ def check():
         if frword =="":
             message = "Puste zapytanie!"
         else:
-            if fiszki.check(frword)==True:
+            if fiszki.check(frword):
                 message = "Fiszka jest w bazie!"
             else:
                 message = "Hasła nie ma w bazie!"
@@ -82,7 +88,10 @@ def polish():
     if request.method == "GET":
         if len(francuskie) == 0:
             flash("Super! Wszystkie fiszki zostały powtórzone!" , "success")
-            os.remove("polishbufor.txt")
+            try:
+                os.remove("polishbufor.txt")
+            except FileNotFoundError:
+                pass
         elif len(polskie) > 0:
             position = random.randint(0, len(polskie)-1)
             session["position"] = position
@@ -114,7 +123,10 @@ def french():
     if request.method == "GET":
         if len(francuskie) == 0:
             flash("Super! Wszystkie fiszki zostały powtórzone!" , "success")
-            os.remove("frenchbufor.txt")
+            try:
+                os.remove("frenchbufor.txt")
+            except FileNotFoundError:
+                pass
         elif len(polskie) > 0:
             position = random.randint(0, len(polskie)-1)
             session["position"] = position
@@ -137,4 +149,5 @@ def french():
     return render_template("french.html", definicja=definicja, response=response)
 
 
-app.run(debug=True)
+if __name__ == "__main__":
+    app.run(debug=True)
