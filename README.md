@@ -14,8 +14,8 @@ The application allows users to create and review flashcards containing Polish a
 
 ## Screenshots
 
-![Flashcards_app view1](screenshots/add.jpg)
-![Flashcards_app view2](screenshots/delete.jpg)
+![Flashcards_app view1](screenshots/add.JPG)
+![Flashcards_app view2](screenshots/delete.JPG)
 
 ## Features
 
