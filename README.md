@@ -3,6 +3,8 @@
 A simple web application for learning French vocabulary using digital flashcards.
 The project was created to practice Python, Flask, HTML, CSS, and basic web application architecture.
 
+![Flashcards_app view](screenshots/screen.jpg)
+
 ## Overview
 
 The application allows users to create and review flashcards containing Polish and French words. Users can practice vocabulary in two directions:
